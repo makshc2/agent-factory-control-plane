@@ -1,6 +1,6 @@
 ---
 name: openspec-howto
-description: Посібник з використання OpenSpec CLI (@fission-ai/openspec) у проєктах. Команди /opsx:explore, /opsx:propose, /opsx:apply, /opsx:archive — коли використовувати кожну; CLI list, validate, status, show — що роблять і коли; як називати changes, delta-спеки, артефакти, типові сценарії. Використовуй коли користувач питає "як працює OpenSpec", "openspec list validate status show", "/opsx", "openspec workflow", "як архівувати change".
+description: Посібник з використання OpenSpec CLI (@fission-ai/openspec) у проєктах; Команди /opsx:explore, /opsx:propose, /opsx:apply, /opsx:archive — коли використовувати кожну; CLI list, validate, status, show — що роблять і коли; як називати changes, delta-спеки, артефакти, типові сценарії; Використовуй коли користувач питає "як працює OpenSpec", "openspec list validate status show", "/opsx", "openspec workflow", "як архівувати change".
 ---
 
 # OpenSpec — посібник
@@ -178,6 +178,14 @@ GET /api/v1/...
 ```
 
 Один сценарій ≈ один acceptance. Без коду в спеці.
+
+### Ліміт 500 символів
+
+Це довжина опису **однієї вимоги** між `### Requirement:` і першим `#### Scenario:`, а не всього spec-файла. Заголовок і сценарії не рахуються. Нова вимога описує одну поведінку; приклади та крайові випадки йдуть у сценарії, деталі реалізації — у design.md/tasks.md.
+
+У OpenSpec 1.14.1 перевищення стало WARNING замість INFO, тому `--strict` почав його блокувати. Перевірка change і main specs має різний scope: довгий MODIFIED може пройти як delta та впасти після sync. Використовуйте однакову локально зафіксовану версію OpenSpec і lockfile у розробці та CI.
+
+Не обрізайте стару вимогу заради ліміту. MODIFIED має зберегти заголовок, сценарії та поведінку. Для погодженої міграції залиште одну поведінку під старим заголовком, решту перенесіть в ADDED-вимоги зі сценаріями; звірте, що жодна умова не загубилася.
 
 ## Типові сценарії
 
