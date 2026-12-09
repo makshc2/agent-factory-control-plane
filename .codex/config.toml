@@ -1,0 +1,3 @@
+[mcp_servers.memory]
+command = "node"
+args = ["scripts/memory-mcp-launcher.cjs"]
